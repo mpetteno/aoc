@@ -9,8 +9,9 @@ export class Solution extends Solver {
 
     private static buildDistanceMatrix(pattern: string): number[][] {
         const len = pattern.length;
-        const matrix: number[][] = Array.from({ length: len }, () =>
-            Array<number>(len).fill(0)
+        const matrix: number[][] = Array.from(
+            { length: len },
+            () => Array<number>(len).fill(0)
         );
         for (let fromIdx = 0; fromIdx < len; fromIdx++) {
             for (let toIdx = 0; toIdx < len; toIdx++) {
