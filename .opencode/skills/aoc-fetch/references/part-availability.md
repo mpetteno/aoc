@@ -1,0 +1,2 @@
+# Part Availability
+Track available requirements separately from implementation, local validation, submission and acceptance. Locked Part 2 is normal; implement and validate Part 1, persist, suspend and terminate. Resume after expected unlock and refresh requirements only, preserving input. Do not invent Part 2 or repeatedly poll. No automatic submission authorized; operator manually submits Part 1 if necessary, then resumes. A separate explicit submission policy would be required for automated submission. Local successful answer is not official acceptance.

@@ -1,0 +1,19 @@
+{
+  "year": 2025,
+  "language": "kotlin",
+  "toolchain": {
+    "runtime": "jvm",
+    "javaVersion": "21",
+    "buildSystem": "gradle",
+    "useGradleWrapper": true
+  },
+  "testing": {
+    "required": false
+  },
+  "validation": {
+    "commands": {
+      "build": "./gradlew shadowJar --no-daemon"
+    }
+  },
+  "artifact": "build/libs/aoc-solver.jar"
+}

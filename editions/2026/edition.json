@@ -1,0 +1,43 @@
+{
+  "year": 2026,
+  "language": "typescript",
+  "toolchain": {
+    "runtime": "node",
+    "version": "24",
+    "packageManager": "npm",
+    "moduleSystem": "esm",
+    "nativeTypeScript": true,
+    "emitJavaScript": false
+  },
+  "dependencies": {
+    "allowRuntimeDependencies": false,
+    "manifest": "package.json",
+    "lockfile": "package-lock.json",
+    "developmentDependencies": [
+      "typescript",
+      "@types/node"
+    ],
+    "installCommand": "npm ci"
+  },
+  "testing": {
+    "required": true,
+    "framework": "node:test",
+    "assertionLibrary": "node:assert/strict",
+    "filename": "test.ts"
+  },
+  "validation": {
+    "commands": {
+      "typecheck": "npm run typecheck",
+      "test": "npm test",
+      "testDay": "node --test day{day}/test.ts",
+      "run": "node ../../solvers/ts_solver.mts --year {year} --day {day} --part {part} < day{day}/input.txt",
+      "runBoth": "node ../../solvers/ts_solver.mts --year {year} --day {day} < day{day}/input.txt"
+    }
+  },
+  "constraints": [
+    "Use only erasable TypeScript syntax.",
+    "Do not introduce a transpilation step.",
+    "Do not use ts-node or tsx.",
+    "Do not generate JavaScript artifacts."
+  ]
+}

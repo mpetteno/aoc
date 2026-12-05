@@ -1,0 +1,19 @@
+# Agentic workflow
+/.opencode/
+/.agents/
+/config/
+/scripts/
+/templates/
+/runs/
+/AGENTS.md
+/opencode.json
+/opencode.jsonc
+/opencode.local.json
+/opencode.local.jsonc
+
+# Private puzzle data
+**/input.txt
+
+# Credentials
+**/.env
+**/.env.*

@@ -13,7 +13,7 @@ aoc_webserver = Flask(__name__)
 EXT_SOLVER_RUNNER_MAP = {
     "py": functools.partial(runners.python_runner, command="python"),
     "js": functools.partial(runners.generic_runner, command="node"),
-    "ts": functools.partial(runners.generic_runner, command="ts-node"),
+    "ts": functools.partial(runners.typescript_runner, command="node"),
     "java": functools.partial(runners.java_runner, command="java"),
     "rs": functools.partial(runners.rust_runner, command="cargo run"),
     "cpp": functools.partial(runners.cpp_runner, command="g++"),
@@ -25,6 +25,9 @@ EXT_SOLVER_RUNNER_MAP = {
     "go": functools.partial(runners.generic_runner, command="go run"),
     "swift": functools.partial(runners.generic_runner, command="swift"),
     "m": functools.partial(runners.generic_runner, command="clang"),
+}
+SOLVER_EXTENSION_MAP = {
+    "ts": "mts"
 }
 AOC_EDITIONS_DIR = Path("../editions/")
 AOC_SOLVERS_DIR = Path("../solvers/")
@@ -74,8 +77,9 @@ def solve():
     if ext not in EXT_SOLVER_RUNNER_MAP:
         return jsonify({"error": f"Unsupported file extension: {ext}"}), 400
     runner = EXT_SOLVER_RUNNER_MAP[ext]
-    solver_name = f"{ext}_solver.{ext}"
-    solver = AOC_SOLVERS_DIR / solver_name
+    solver_name = f"{ext}_solver"
+    solver_ext = SOLVER_EXTENSION_MAP.get(ext, ext)
+    solver = AOC_SOLVERS_DIR / f"{solver_name}.{solver_ext}"
 
     # Run the solution
     try:

@@ -143,3 +143,38 @@ kotlin-js-store/
 # Kotlin Notebooks & Scripting
 .kotlin_notebook/
 *.main.kts.jar
+
+# =========================================================================
+# Node.js & TypeScript
+# =========================================================================
+# Dependencies
+node_modules/
+
+# TypeScript Compiler & Incremental Build Metadata
+*.tsbuildinfo
+
+# Package Manager Caches & Debugging
+.npm/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing & Coverage
+coverage/
+.nyc_output/
+
+# =========================================================================
+# Agentic Workflow & OpenCode
+# =========================================================================
+/runs/
+/config/session.local.json
+
+opencode.local.json
+opencode.local.jsonc
+
+# =========================================================================
+# Advent of Code
+# =========================================================================
+editions/**/input.txt

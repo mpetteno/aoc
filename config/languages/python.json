@@ -1,0 +1,31 @@
+{
+  "name": "Python",
+  "solver": {
+    "path": "solvers/py_solver.py",
+    "baseClass": "Solver",
+    "solutionClass": "Solution",
+    "import": "from solvers.py_solver import Solver",
+    "inputParameter": "input_data",
+    "methods": {
+      "parse": "parse_input",
+      "firstPart": "solve_first_part",
+      "secondPart": "solve_second_part"
+    },
+    "parseInputSource": "self.input_data",
+    "resultType": "str"
+  },
+  "files": {
+    "solution": "solution.py",
+    "input": "input.txt"
+  },
+  "webserver": {
+    "solutionExtension": "py",
+    "solverExtension": "py",
+    "runner": "python_runner"
+  },
+  "constraints": [
+    "Prefer the standard library.",
+    "Follow the selected edition's Python version.",
+    "Preserve compatibility with the shared solver."
+  ]
+}

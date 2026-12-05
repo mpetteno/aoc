@@ -8,6 +8,11 @@ jobs:
   validate-kotlin:
     name: Validate Kotlin build
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: editions/2025
+
     steps:
       - uses: actions/checkout@v4
 
@@ -23,7 +28,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
+          key: gradle-${{ runner.os }}-${{ hashFiles('editions/2025/**/*.gradle.kts', 'editions/2025/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
 
       - name: Build fat jar
@@ -33,56 +38,98 @@ jobs:
 
       - name: Smoke test day1 solver
         run: |
-          OUTPUT=$(java -jar build/libs/aoc-solver.jar --year 2025 --day 1 --part 1 \
-            < editions/2025/day1/input.txt)
-          echo "$OUTPUT"
-          # Uncomment and set the real expected answer once known, to catch
-          # silent wrong-answer regressions rather than just crashes:
-          # echo "$OUTPUT" | grep -q "EXPECTED_ANSWER" || (echo "Smoke test failed: unexpected output" && exit 1)
+          printf 'R38\nR2\nL2\n' |
+            java -jar build/libs/aoc-solver.jar \
+              --year 2025 --day 1 --part 1
 
-      - name: Upload jar artifact
-        uses: actions/upload-artifact@v4
+  validate-typescript:
+    name: Validate TypeScript
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: editions/2026
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
         with:
-          name: aoc-solver-jar
-          path: build/libs/aoc-solver.jar
-          retention-days: 1
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: editions/2026/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type checking
+        run: npm run typecheck
+
+      - name: Run tests
+        run: |
+          if compgen -G "day*/test.ts" > /dev/null; then
+            npm test
+          else
+            echo "No daily solutions available yet."
+          fi
+
+
+
 
   validate-docker:
     name: Validate Docker build
-    needs: validate-kotlin
+    needs: [ validate-kotlin, validate-typescript ]
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
       - name: Build image
         run: docker build -t aoc-webserver .
 
-      - name: Smoke test container
+      - name: Start container
         run: |
-          docker run -d -p 10000:10000 --name aoc-test \
+          docker run -d -p 10000:10000 \
+            --name aoc-test \
             -e PORT=10000 \
             aoc-webserver
 
-          for i in $(seq 1 15); do
-            if curl -sf http://localhost:10000/ >/dev/null 2>&1; then
-              break
-            fi
-            sleep 1
-          done
+      - name: Smoke test Python solver
+        run: |
+          bash webserver/tests/smoke-test.sh \
+            2024 1 1 '3   4\n2   5' 4
 
-          RESPONSE=$(curl -sf -X POST http://localhost:10000/solve \
-            -H "Content-Type: application/json" \
-            -d '{"year":"2025","day":"1","part":"1","input_file":"R38\nR2\nL2"}')
+      - name: Smoke test Kotlin solver
+        run: |
+          bash webserver/tests/smoke-test.sh \
+            2025 1 1 'R38\nR2\nL2' 1
 
-          echo "$RESPONSE"
+      - name: Smoke test TypeScript solver
+        run: |
+          if [ -f editions/2026/day1/solution.ts ]; then
+            bash webserver/tests/smoke-test.sh \
+              2026 1 1 \
+              "$(cat webserver/tests/fixtures/2026-day1.txt)" \
+              "$(cat webserver/tests/fixtures/2026-day1.expected)"
+          else
+            echo "No TypeScript solution available yet."
+            docker exec aoc-test node --version
+          fi
 
-          docker logs aoc-test
-          docker stop aoc-test
+      - name: Container logs
+        if: always()
+        run: docker logs aoc-test || true
+
+      - name: Stop container
+        if: always()
+        run: docker rm -f aoc-test || true
 
   deploy:
     name: Trigger Render deploy
-    needs: [validate-kotlin, validate-docker]
+    needs: validate-docker
     runs-on: ubuntu-latest
+
     steps:
       - name: Trigger deploy hook
         run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"

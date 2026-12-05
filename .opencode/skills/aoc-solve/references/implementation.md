@@ -1,0 +1,4 @@
+# Implementation
+Resolve actual base class, constructor, parser, part methods, return type, package/module/export and standalone contract. Use `editions/YEAR/dayN/` and configured filename. No separate README or extra solution files that interfere with discovery. Preserve meaningful whitespace, avoid input-specific assumptions, follow actual parse lifecycle. Keep parts independent; use local copies for mutation. Choose numerically safe representations, bigint when needed. Prefer standard library and edition dependencies; no unapproved dependencies. Preserve CLI and webserver output; no debug output. Locked part: explicit unsupported behavior only if interface requires it; no fabricated answers.
+## Revision
+Inspect finding, make smallest coherent correction, preserve valid tests, update affected inline documentation and local report, repeat affected validation and independent review. Do not weaken assertions or modify unrelated code.

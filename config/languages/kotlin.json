@@ -1,0 +1,32 @@
+{
+  "name": "Kotlin",
+  "solver": {
+    "path": "solvers/kt_solver.kt",
+    "baseClass": "Solver",
+    "solutionClass": "Solution",
+    "import": "import solvers.Solver",
+    "package": "editions.y{year}.day{day}",
+    "inputParameter": "inputData",
+    "methods": {
+      "parse": "parseInput",
+      "firstPart": "solveFirstPart",
+      "secondPart": "solveSecondPart"
+    },
+    "parsedInputType": "Any",
+    "resultType": "String"
+  },
+  "files": {
+    "solution": "Solution.kt",
+    "input": "input.txt"
+  },
+  "webserver": {
+    "solutionExtension": "kt",
+    "solverExtension": "kt",
+    "runner": "kotlin_runner"
+  },
+  "constraints": [
+    "Prefer the standard library.",
+    "Follow the selected edition's JVM and Kotlin versions.",
+    "Preserve compatibility with the shared solver."
+  ]
+}

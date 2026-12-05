@@ -1,0 +1,2 @@
+# Algorithm Design
+Analyze requirements, valid input domain, output and constraints independently. Select suitable representation and algorithm for each part. Consider alternatives and tradeoffs, correctness invariants, termination, time/space complexity and meaningful parameters, preprocessing and Part 2 evolution. Optimize only when justified. Handle relevant edge cases and numerical limitations. Record educational observations for Writer without prescribing editorial coverage. Do not retrieve other participants' solutions or hardcode personalized answers.

@@ -1,0 +1,13 @@
+{
+  "editions": {
+    "2024": {
+      "language": "python"
+    },
+    "2025": {
+      "language": "kotlin"
+    },
+    "2026": {
+      "language": "typescript"
+    }
+  }
+}

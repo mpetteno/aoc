@@ -1,0 +1,33 @@
+{
+  "name": "TypeScript",
+  "solver": {
+    "path": "solvers/ts_solver.mts",
+    "baseClass": "Solver",
+    "solutionClass": "Solution",
+    "generic": true,
+    "import": "import { Solver } from \"../../../solvers/ts_solver.mts\";",
+    "inputParameter": "inputData",
+    "methods": {
+      "parse": "parseInput",
+      "firstPart": "solveFirstPart",
+      "secondPart": "solveSecondPart"
+    },
+    "resultType": "string",
+    "exportSolutionClass": true
+  },
+  "files": {
+    "solution": "solution.ts",
+    "input": "input.txt"
+  },
+  "webserver": {
+    "solutionExtension": "ts",
+    "solverExtension": "mts",
+    "runner": "typescript_runner"
+  },
+  "constraints": [
+    "Use strict TypeScript.",
+    "Use explicit file extensions in relative imports.",
+    "Use bigint when numerical precision requires it.",
+    "Prefer native language capabilities."
+  ]
+}
