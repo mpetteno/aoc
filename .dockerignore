@@ -10,6 +10,14 @@
 /opencode.jsonc
 /opencode.local.json
 /opencode.local.jsonc
+/.git/
+/webserver/tests/
+
+# Local toolchain artifacts (the Kotlin jar is built inside the image)
+**/node_modules
+**/__pycache__
+/editions/2025/.gradle/
+/editions/2025/build/
 
 # Private puzzle data
 **/input.txt

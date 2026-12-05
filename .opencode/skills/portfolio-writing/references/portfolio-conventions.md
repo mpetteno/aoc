@@ -1,19 +1,19 @@
-# Portfolio Conventions
+# Portfolio conventions
 
-## Repository and Content
-Sibling `../portfolio/`; all agents and state in AoC repository. Inspect existing conventions and relevant examples. Content root `content/projects/personal/aoc/`; project `_index.md`, edition `YEAR/_index.md`, daily `YEAR/dayN/index.md`. Preserve page bundles. Create edition index only if absent; no historical/unrelated edits. Use templates/portfolio/day.md and edition.md when present. Preserve TOML metadata and actual publication dates; no invented dates/technology. Daily title Day N, type aoc, layout day, year/day and params aocTitle/solutionFileName. Edition type aoc, layout edition, language/languageURL/year params. Include accurate AI experiment disclosure for new editions. Preserve historical context.
+## Files and templates
 
-## Writing and Layout
-Native Hugo Markdown for ordinary and detailed articles; original descriptions of actual approaches for both parts, no complete puzzle statements. Reuse `{{< aocSolver year="YEAR" day="DAY" >}}` once per day. Inspect `layouts/_shortcodes/aocSolver.html` and `layouts/aoc/{edition,list,single}.html`; no layout/theme/config/deployment edits. Use BRIEF by default, DETAILED when meaningful educational insight, INTERACTIVE when visualization helps; difficulty alone insufficient. Writer records rationale and asks Solver for genuinely unresolved editorial decisions.
+The sibling `../portfolio/` contains public content. Use its `content/projects/personal/aoc/` tree and existing Hugo page bundles. The workflow report belongs in this repository.
 
-## Quarto Configuration
-Existing `_quarto.yml` uses Hugo project rendering qmd files; inspect config/_default/hugo.toml. Proposed daily bundle `quarto/visualization/index.qmd` with generated index.md and index_files ignored. This embedding arrangement is not verified: test actual Hugo leaf bundle rendering before relying on it. Use quarto-visualization skill when available. Track source and necessary source assets, not generated files. No manual editing generated output.
+- `YEAR/dayN/index.md` uses the [day template](../../../../templates/portfolio/day.md). Fill in date, edition/day, puzzle title and actual solution filename. Describe both approved parts and keep the templated `aocSolver` shortcode once.
+- `YEAR/_index.md` uses the [edition template](../../../../templates/portfolio/edition.md) if absent when preparing the first reviewed day. Fill in language, official URL, actual shared solver source link, execution model, build/deployment and testing from independently reviewed facts. Include the edition's accurate AI disclosure. Preserve existing edition indexes and historical page bundles unless explicitly assigned.
+- Preserve TOML metadata and known publication dates. For new pages use the operator's date or the repository's established publication-date convention. If the date or necessary technical facts are unresolved, return `DECISION_REQUIRED`. Check that every placeholder was replaced.
 
-## Rendering Environment
-CI is authoritative: Hugo Extended 0.166.0, Quarto 1.10.18, Python 3.13, requirements.txt/venv, optional Node install when lockfile exists. Local observed Hugo 0.170.0 differs; verify compatibility. Use existing tools/dependencies; no new dependencies without authorization.
+## Writing and rendering
 
-## Validation
-From portfolio root activate venv, targeted `quarto render path/to/index.qmd` where applicable, full `quarto render` for Quarto changes, then `HUGO_ENVIRONMENT=production TZ=Europe/Rome hugo --gc --minify --baseURL "https://mpetteno.github.io/portfolio/"`. Inspect rendered page metadata, part descriptions, shortcode, links/assets, interaction, mobile/dark/accessibility and reduced motion where relevant. Distinguish successful build from visual verification; report missing capabilities. `hugo server` for local inspection. No invented success.
+Use Hugo Markdown for `BRIEF` coverage by default. Choose `DETAILED` for educational value or `INTERACTIVE` when a visualization explains the approach. Record the rationale. Explain actual algorithms in original prose. Keep full puzzle text and personal input out of public content.
 
-## Generated Files and Deployment
-Exclude public/, resources/, hugo_stats.json, .quarto/, generated Quarto Markdown/index_files and *.quarto_ipynb from manifest according to repository ignore conventions. Existing GitHub Pages workflow renders Quarto then builds Hugo on main pushes; Writer and Reviewer do not trigger deployment. Preserve global configuration and report infrastructure limitations to Solver.
+Inspect existing layouts, shortcodes and the portfolio CI workflow for build conventions and versions. Preserve those conventions. Use the production Hugo build in the portfolio repository, then inspect metadata, links, assets and the solver shortcode in the generated page. Distinguish build evidence from visual inspection. Report missing capabilities.
+
+For interactive work inspect the existing Quarto configuration and confirm how Hugo renders the page bundle. The `quarto-visualization` skill and a daily embedding procedure are pending. Request a decision when the assigned interactive delivery depends on them. If using a supported existing Quarto path, run targeted and full Quarto rendering before the Hugo build and verify the interaction, mobile view, dark mode and accessibility where applicable.
+
+Keep generated Hugo and Quarto outputs out of the publication scope according to portfolio ignore conventions. Record only the assigned content/assets and their evidence for independent editorial review.

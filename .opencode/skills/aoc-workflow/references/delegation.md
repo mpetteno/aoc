@@ -1,10 +1,11 @@
-# Delegation Contracts
-Solver delegates Reviewer and Writer rather than performing their roles. Pass relevant paths, scope and current versions, not entire conversation. Persist before/after each delegation; validate result completeness.
-## Engineering review
-Provide puzzle requirements, fetch metadata, solution source, applicable tests, implementation report, edition/language configuration and validation evidence. Reviewer loads aoc-review and aoc-testing as needed; independently derives expected behavior. May add tests within policy, never modifies production. Return verdict APPROVED/CHANGES_REQUIRED/BLOCKED, report path, fingerprints, findings, independent validation, changed test paths and blockers. Changed tests require current validation and approval.
-## Portfolio writing
-Provide CREATE or REVISE assignment, approved solution source, engineering report, puzzle requirements, implementation report, edition/profile, output scope and operator decisions. Writer returns COMPLETED/DECISION_REQUIRED/BLOCKED, editorial coverage and reason, changed paths, rendering evidence and unresolved concerns. No separate daily technical README as input. Solver delegates corrections to Writer.
-## Editorial review
-Provide current portfolio paths/assets, approved technical basis, editorial decision and rendering evidence. Reviewer returns verdict, fingerprints, findings, evidence and blockers. Do not dictate verdict. No production/portfolio modification by Reviewer.
-## Result validation
-Missing/malformed result is a delegation failure; follow recovery. Delegate corrections to artifact owner and request independent re-review. Delegates do not advance state or approve publication.
+# Daily handoffs
+
+Use OpenCode's native subagent tool. Give the delegate the assigned edition/day, scope, artifact paths and exact versions. Persist before starting and after receiving a complete result. Check the returned report, scope, fingerprints and evidence before advancing.
+
+| Stage | Assignment | Required result |
+| --- | --- | --- |
+| Engineering review | Ask Reviewer to use `aoc-review`. Give requirements, fetch metadata, solution/tests, implementation report, profiles, solver and validation evidence. | `APPROVED`, `CHANGES_REQUIRED` or `BLOCKED`, report path, fingerprints, findings, independent checks and test changes |
+| Portfolio writing | Ask Writer to use `portfolio-writing`, with CREATE or REVISE scope. Give approved source, engineering verdict, requirements, implementation report and operator decisions. For a missing edition index also give reviewed setup reports, or a reference to independently verified infrastructure facts for an existing edition. | `COMPLETED`, `DECISION_REQUIRED` or `BLOCKED`, editorial decision path, coverage and reason, changed paths, rendering evidence and concerns |
+| Editorial review | Ask Reviewer to use `portfolio-review`. Give exact content/assets, technical basis, editorial decision and rendering evidence. This skill is pending. Suspend here if it is unavailable. | `APPROVED`, `CHANGES_REQUIRED` or `BLOCKED`, report path, fingerprints, findings and evidence |
+
+The Reviewer may change authorized daily tests during engineering review. Revalidate changed tests and verify approval covers their final versions. Solver owns production corrections. Writer owns portfolio corrections. Request independent re-review after corrections. Follow [recovery](recovery.md) for malformed or blocked handoffs. Solver alone advances the daily checkpoint.

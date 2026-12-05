@@ -4,7 +4,7 @@
     "path": "solvers/ts_solver.mts",
     "baseClass": "Solver",
     "solutionClass": "Solution",
-    "generic": true,
+    "generic": false,
     "import": "import { Solver } from \"../../../solvers/ts_solver.mts\";",
     "inputParameter": "inputData",
     "methods": {

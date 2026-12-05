@@ -77,6 +77,101 @@
       "effect": "deny"
     }
   ],
+  "agents": {
+    "integrator": {
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "reviewer",
+          "effect": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "runs/**",
+          "effect": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "config/editions.json",
+          "effect": "ask"
+        },
+        {
+          "action": "edit",
+          "resource": "config/languages/*.json",
+          "effect": "ask"
+        },
+        {
+          "action": "edit",
+          "resource": "solvers/*",
+          "effect": "ask"
+        },
+        {
+          "action": "edit",
+          "resource": "editions/????/*",
+          "effect": "ask"
+        },
+        {
+          "action": "edit",
+          "resource": "editions/????/day*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "webserver/app.py",
+          "effect": "ask"
+        },
+        {
+          "action": "edit",
+          "resource": "webserver/runners.py",
+          "effect": "ask"
+        },
+        {
+          "action": "edit",
+          "resource": "webserver/tests/*",
+          "effect": "ask"
+        },
+        {
+          "action": "edit",
+          "resource": "Dockerfile",
+          "effect": "ask"
+        },
+        {
+          "action": "edit",
+          "resource": ".dockerignore",
+          "effect": "ask"
+        },
+        {
+          "action": "edit",
+          "resource": ".github/workflows/deploy.yml",
+          "effect": "ask"
+        },
+        {
+          "action": "edit",
+          "resource": "*/input.txt",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*.env",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*.env.*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "reviewer": {
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "runs/infrastructure/????-*/infrastructure-review.md",
+          "effect": "allow"
+        }
+      ]
+    }
+  },
   "policies": [
     {
       "action": "tool.use",
@@ -111,6 +206,16 @@
     {
       "action": "tool.use",
       "resource": "shell:git commit *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:*api.render.com/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:*RENDER_DEPLOY_HOOK_URL*",
       "effect": "deny"
     }
   ]

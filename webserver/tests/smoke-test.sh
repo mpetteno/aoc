@@ -31,14 +31,15 @@ RESPONSE=$(curl -fsS \
 
 echo "$RESPONSE" | jq .
 
-ACTUAL=$(echo "$RESPONSE" |
-    jq -er '.output' |
-    awk 'NF {line=$0} END {print line}')
-
-if [[ "$ACTUAL" != "$EXPECTED" ]]; then
+if ! jq -e --arg part "$PART" --arg expected "$EXPECTED" '
+    .output | split("\n") |
+    length == 3 and
+    .[0] == ("------------- Part " + $part + " -------------") and
+    (.[1] | test("^Execution Time: [0-9]+(\\.[0-9]+)? ms$")) and
+    .[2] == $expected
+' <<< "$RESPONSE" > /dev/null; then
     echo "Smoke test failed: $YEAR day $DAY part $PART"
-    echo "Expected: $EXPECTED"
-    echo "Actual:   $ACTUAL"
+    echo "Expected a Part $PART header, numeric execution time and final result $EXPECTED"
     exit 1
 fi
 

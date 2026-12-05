@@ -1,25 +1,24 @@
 ---
 name: aoc-workflow
-description: Coordinates persistent daily Advent of Code workflow, delegation, validation, review and publication preparation.
+description: Start, resume, or revise a daily AoC run and check its publication handoff.
 ---
 
+# Daily workflow
 
-# Daily Advent of Code Workflow
-## References
-Load `references/state-machine.md` for checkpoints, `references/delegation.md` for assignments, and `references/recovery.md` for retries and recovery.
-## Initialization
-Resolve edition/day, registry, edition and language profiles, release eligibility and actual shared solver. Inspect existing run and user changes. Acquire external lock where implemented. Resume valid checkpoints rather than restarting.
-## Stage 1: Retrieval
-Load `aoc-fetch`. Retrieve or verify cached input and available requirements. Record FETCHED and per-part availability.
-## Stage 2: Solution Implementation
-Load `aoc-solve`. Implement available parts according to actual contracts. Document directly in source; no daily README. Persist solution-report. Load `aoc-testing`; implement required tests, execute applicable validation and record actual evidence. If Part 2 is locked, validate Part 1, persist prerequisite and suspend. Follow recovery on failure. Transition to SOLVED only when both parts are implemented, documented inline and required local validation succeeds.
-## Stage 3: Independent Engineering Review
-Verify SOLVED criteria. Delegate Reviewer using `aoc-review`. On APPROVED verify exact reviewed fingerprints, no blocking findings and current validation including any Reviewer test changes; persist ENGINEERING_APPROVED. On CHANGES_REQUIRED persist findings, follow correction budget, use aoc-solve and aoc-testing and request re-review. On BLOCKED follow recovery. Do not proceed without independent approval.
-## Stage 4: Portfolio Writing
-Delegate Writer with approved technical basis. Record coverage and editorial decision, changed paths and validation. If human decision needed suspend. On completion transition CONTENT_WRITTEN.
-## Stage 5: Editorial Review
-Delegate Reviewer using portfolio-review. Verify current content and approved technical basis. On CHANGES_REQUIRED delegate corrections to Writer and re-review. On APPROVED record CONTENT_APPROVED. On BLOCKED follow recovery.
-## Stage 6: Final Validation
-Inspect both repositories, exact artifact versions, relevant checks and review validity. Repeat invalidated or required checks. Exclude unrelated changes.
-## Stage 7: Publication Preparation
-Load publication skill when implemented. Prepare exact manifest, persist AWAITING_APPROVAL, notify operator and terminate. Never commit, push or deploy autonomously. Resume and revision are not publication authorization.
+Require an explicit four-digit registered year and a numeric day valid for that edition. Normalize the day to `dayN`. Resolve the edition, language profile and shared solver per `AGENTS.md`. Check the selected paths for user changes.
+
+- **Daily** — Initialize only if the run has no checkpoint. Otherwise report its status and the matching `/resume` command.
+- **Resume** — Verify the existing checkpoint, fingerprints and pending prerequisite. Continue at the latest valid stage. If the run is missing, report that and stop.
+- **Revise** — Record the request on the existing run. Assign changes to the artifact owner and invalidate affected evidence. Repeat the affected validation and independent reviews.
+- **Publish** — Follow [publication readiness](references/publication-readiness.md) in read-only mode.
+
+Use the [state machine](references/state-machine.md) for all checkpoint and evidence rules. If a required permission is denied, stop at that step and name the permission. Persist the blocker when checkpoint writes are permitted.
+
+For a new edition with a recorded setup in progress, suspend daily work until Integrator's validation and independent review cover the current setup.
+
+1. Load `aoc-fetch`. Verify official requirements and input.
+2. Load `aoc-solve` and `aoc-testing`. Implement and validate available parts. For locked Part 2, checkpoint the validated Part 1 work, then suspend.
+3. Use native delegation and the [handoff contracts](references/delegation.md) to obtain engineering review, portfolio writing and editorial review in that order. Suspend when a required delegate, skill or permission is unavailable.
+4. Recheck both repositories, reviewed versions and validation. Follow the [publication readiness reference](references/publication-readiness.md) for the operator handoff.
+
+Use [recovery](references/recovery.md) for errors and corrections. Report the last valid checkpoint, blocker and next action.
